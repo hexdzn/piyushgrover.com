@@ -387,6 +387,25 @@
     }
   });
 
+  /* ---------- Click tracking (GoatCounter events) ---------- */
+  // Counts resume and email clicks as events: they show in the GoatCounter
+  // dashboard as "click-resume" and "click-email", with the page they came from.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var name = href.indexOf('mailto:') === 0 ? 'click-email'
+      : (href.indexOf('drive.google.com') !== -1 || /resume/i.test(href)) ? 'click-resume'
+      : null;
+    if (!name || !window.goatcounter || !window.goatcounter.count) return;
+    window.goatcounter.count({
+      path: name,
+      title: name === 'click-email' ? 'Email clicked' : 'Resume opened',
+      referrer: location.pathname,
+      event: true
+    });
+  });
+
   /* ---------- Footer year ---------- */
   var yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();
