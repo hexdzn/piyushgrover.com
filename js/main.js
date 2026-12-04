@@ -395,12 +395,13 @@
     if (!a) return;
     var href = a.getAttribute('href');
     var name = href.indexOf('mailto:') === 0 ? 'click-email'
+      : /resume.*\.pdf$/i.test(href) ? 'click-resume-pdf'
       : (href.indexOf('drive.google.com') !== -1 || /resume/i.test(href)) ? 'click-resume'
       : null;
     if (!name || !window.goatcounter || !window.goatcounter.count) return;
     window.goatcounter.count({
       path: name,
-      title: name === 'click-email' ? 'Email clicked' : 'Resume opened',
+      title: name === 'click-email' ? 'Email clicked' : name === 'click-resume-pdf' ? 'Resume PDF downloaded' : 'Resume opened',
       referrer: location.pathname,
       event: true
     });

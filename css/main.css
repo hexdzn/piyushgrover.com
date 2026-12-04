@@ -1212,3 +1212,17 @@ html.no-js .preloader { display: none; }
   .try-hint { animation: none; box-shadow: 0 0 0 3px var(--accent); }
   .try-stage.is-played .try-hint { box-shadow: none; }
 }
+
+/* ---------- Resume page ---------- */
+.rs-role { max-width: none; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.rs-section { padding-block: var(--space-4); }
+.rs-summary { font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.6; }
+.rs-job + .rs-job { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line-soft); }
+.rs-job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.cs-section .rs-job-head h3 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.rs-dates { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--text-muted); white-space: nowrap; }
+.cs-prose .rs-where { margin: 0.35rem 0 0.9rem; color: var(--text-muted); font-size: 0.95rem; }
+.cs-prose .rs-job ul { margin-top: 0; }
+.rs-job a, .rs-where a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.rs-job a:hover, .rs-where a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+.rs-skills { margin-top: 0; }
