@@ -406,6 +406,19 @@
     });
   });
 
+  /* ---------- Try It demo stage ---------- */
+  // Rings the first thing to tap until the visitor taps anything in the demo.
+  // Demos render after this script, so the hint is applied once the page has loaded.
+  window.addEventListener('load', function () {
+    document.querySelectorAll('[data-try-stage]').forEach(function (stage) {
+      var target = stage.querySelector(stage.getAttribute('data-try-hint'));
+      if (target) target.classList.add('try-hint');
+      stage.addEventListener('pointerdown', function () {
+        stage.classList.add('is-played');
+      }, { once: true });
+    });
+  });
+
   /* ---------- Footer year ---------- */
   var yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();

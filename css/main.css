@@ -1164,3 +1164,51 @@ html.no-js .preloader { display: none; }
 @media (min-width: 761px) {
   .menu-overlay { display: none; }
 }
+
+/* ---------- Try It: playable demo stage (Mooncradle, Shagunly) ---------- */
+.try-stage {
+  position: relative;
+  padding: 3.75rem clamp(1rem, 3vw, 2rem) 1.5rem;
+  border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 40%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(circle, color-mix(in srgb, var(--text) 13%, transparent) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    color-mix(in srgb, var(--accent) 9%, var(--bg));
+  overflow: hidden;
+}
+.try-badge {
+  position: absolute; top: 1.1rem; left: 50%; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap;
+  padding: 0.45rem 0.9rem 0.45rem 0.75rem; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: opacity 0.4s var(--ease-out);
+}
+.try-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.try-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: try-ping 1.6s var(--ease-out) infinite; }
+.try-stage .mc-demo-note, .try-stage .sg-demo-note { margin-top: 1.1rem; }
+/* Pulsing ring on the first thing to tap, until the visitor taps anything */
+.try-hint { position: relative; z-index: 1; animation: try-ring 1.6s var(--ease-out) infinite; }
+.try-stage.is-played .try-hint { animation: none; }
+.try-steps { list-style: none; padding: 0; counter-reset: step; display: grid; gap: 0.6rem; }
+.cs-prose .try-steps li {
+  counter-increment: step; position: relative; margin: 0;
+  padding: 0.75rem 1rem 0.75rem 3rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-elev);
+}
+.cs-prose .try-steps li::before {
+  content: counter(step); position: absolute; left: 0.9rem; top: 0.78rem;
+  width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--accent-ink); font-family: var(--font-mono); font-size: 0.72rem;
+}
+@keyframes try-ping { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.8); opacity: 0; } }
+@keyframes try-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); }
+  100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .try-dot::after { animation: none; }
+  .try-hint { animation: none; box-shadow: 0 0 0 3px var(--accent); }
+  .try-stage.is-played .try-hint { box-shadow: none; }
+}

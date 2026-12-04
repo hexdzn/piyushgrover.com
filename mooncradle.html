@@ -78,7 +78,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/main.css?v=20261118">
+  <link rel="stylesheet" href="css/main.css?v=20261205">
   <link rel="stylesheet" href="css/mooncradle-demo.css?v=20261117">
   <script>
     (function () {
@@ -149,7 +149,7 @@
 
     <section class="wrap" data-reveal>
       <figure class="fig" style="margin:0;">
-        <img src="img/mooncradle/mooncradle-cover.webp" width="1600" height="900" alt="Mooncradle artwork — a crescent moon in a cradle beside the words Free for good. One tap, even half asleep. No ads. No account." fetchpriority="high">
+        <img src="img/mooncradle/mooncradle-cover.webp?v=20261204" width="1600" height="900" alt="Mooncradle artwork — the app icon, a sleepy moon in a nightcap, beside the words Free for good. One tap, even half asleep. No ads. No account." fetchpriority="high">
       </figure>
     </section>
 
@@ -224,14 +224,15 @@
             <h2>Log a Feed in One Tap</h2>
             <div class="cs-prose" style="margin-top:1.5rem;">
               <p>This is the home screen, rebuilt for the browser. Tap anything.</p>
-              <ul>
+              <ul class="try-steps">
                 <li>Tap <strong>Left</strong> to start a feed, then <strong>Switch to Right</strong>, then <strong>Done</strong>.</li>
                 <li>Tap <strong>Wet</strong>, then <strong>Undo</strong>.</li>
                 <li>Tap the <strong>moon</strong> for night mode.</li>
               </ul>
             </div>
           </div>
-          <div data-reveal data-reveal-delay="0.1">
+          <div class="try-stage" data-try-stage data-try-hint="[data-tile=left]" data-reveal data-reveal-delay="0.1">
+            <span class="try-badge"><span class="try-dot" aria-hidden="true"></span>Live demo · tap to play</span>
             <div class="mc-demo" data-mc-demo aria-label="Interactive demo of the Mooncradle home screen"></div>
             <p class="mc-demo-note">Simplified demo · nothing is saved</p>
           </div>
@@ -379,7 +380,7 @@
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="js/main.js?v=20261204"></script>
+  <script src="js/main.js?v=20261205"></script>
   <script src="js/interactions.js?v=20261117"></script>
   <script src="js/eggs.js?v=20261117"></script>
   <script src="js/mooncradle-demo.js?v=20261117"></script>
